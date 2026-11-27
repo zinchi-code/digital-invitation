@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description" content="A little something for you.">
+ <title>Let's Steal the Day | ZinM</title>
+
+ <link rel="stylesheet" href="style.css">
+ <script src="script.js" defer></script>
+</head>
+
+<body>
+
+ <!-- HEADER -->
+
+ <header class="site-header">
+
+ <a href="#home" class="logo">
+ ZinM
+ <span>A LITTLE SOMETHING</span>
+ </a>
+
+ <span class="header-note">
+ A LITTLE ESCAPE
+ </span>
+
+ </header>
+
+ <main>
+
+ <!-- LANDING PAGE -->
+
+ <section class="hero" id="home">
+
+ <div class="hero-content">
+
+ <p class="eyebrow">
+ A LITTLE SOMETHING FOR YOU
+ </p>
+
+ <h1>Let's steal the day?</h1>
+
+ <h2>Just us, for a change.</h2>
+
+ <p class="hero-description">
+ Some sunshine, a little smoke, good food
+ and conversations we don't have to squeeze
+ into five-minute breaks.
+
+ A chance to unwind, talk properly and
+ enjoy each other's company.
+ </p>
+
+ <button
+ class="main-button"
+ onclick="goToQuestion()">
+
+ Let's see what's planned →
+ </button>
+
+ </div>
+
+ <div class="hero-note">
+ EXAM SEASON IS OVER. TIME TO ESCAPE.
+ </div>
+
+ </section>
+
+
+ <!-- INTRODUCTION -->
+
+ <section class="intro">
+
+ <p class="eyebrow">A PROMISE IS A PROMISE</p>
+
+ <h2>You've been summoned.</h2>
+
+ <p>
+ Remember that little promise about stealing
+ you for a day? Well, I wasn't joking.
+ </p>
+
+ <p>
+ I've got a little sunshine, some good food
+ and a change of scenery in mind.
+ </p>
+
+ <p>
+ But first, let's establish something...
+ </p>
+
+ </section>
+
+
+ <!-- YES / NO QUESTION -->
+
+ <section class="question-section" id="question">
+
+ <p class="eyebrow">THE 5 MINUTE CORRIDOR CHATS DON'T CUT IT</p>
+
+ <h2>Shit, too tense?!</h2>
+
+ <p>
+ Are we doing this?
+ </p>
+
+ <div class="answer-buttons">
+
+ <button
+ class="yes-button"
+ onclick="goToExperiences()">
+
+ YES, LET'S GO!
+ </button>
+
+ <button
+ class="no-button"
+ type="button"
+ disabled>
+
+ NO
+ </button>
+
+ </div>
+
+ </section>
+
+
+ <!-- CHOOSE THE VIBE -->
+
+ <section
+ class="experiences hidden"
+ id="experiences">
+
+ <div class="section-heading">
+
+ <p class="eyebrow">NOW, THE IMPORTANT PART</p>
+
+ <h2>What vibe do you feel like?</h2>
+
+ <p>
+ Two little escapes. Same company,
+ different scenery.
+ You pick the setting.
+ </p>
+
+ </div>
+
+ <div class="experience-grid">
+
+ <!-- OPTION ONE -->
+
+ <article class="experience-card">
+
+ <p class="experience-number">
+ OPTION 01
+ </p>
+
+ <h3>Woodbridge Island</h3>
+
+ <h4>BEACH PICNIC · BOSSA · PROSECCO</h4>
+
+ <p>
+ A little beach picnic, ocean air,
+ good food and time to unwind.
+
+ Then we finish off with a glass
+ of Prosecco at Bossa.
+ One of my favourite spots.
+ </p>
+
+ <button
+ class="experience-button"
+ onclick="chooseExperience('Woodbridge Island & Bossa')">
+
+ This one sounds lovely →
+ </button>
+
+ </article>
+
+
+ <!-- OPTION TWO -->
+
+ <article class="experience-card">
+
+ <p class="experience-number">
+ OPTION 02
+ </p>
+
+ <h3>Maiden's Cove</h3>
+
+ <h4>CAMPS BAY · BEACH PICNIC · OCEAN VIEWS</h4>
+
+ <p>
+ A proper beach picnic with the
+ Camps Bay coastline as our backdrop.
+
+ Good food, ocean views and
+ absolutely no rush to be anywhere else.
+ </p>
+
+ <button
+ class="experience-button"
+ onclick="chooseExperience('Maiden\'s Cove')">
+
+ I'm here for this →
+ </button>
+
+ </article>
+
+ </div>
+
+ </section>
+
+
+ <!-- DECEMBER DATE PICKER -->
+
+ <section
+ class="calendar-section hidden"
+ id="calendar">
+
+ <div class="calendar-container">
+
+ <p class="eyebrow">LET'S MAKE IT HAPPEN</p>
+
+ <h2>When are we escaping?</h2>
+
+ <p>
+ December is calling.
+
+ Pick a date that works for you
+ and let's see if we can make it happen.
+ </p>
+
+ <div
+ class="selected-venue"
+ id="selectedVenue">
+
+ YOUR SELECTED EXPERIENCE
+
+ </div>
+
+ <label
+ class="date-label"
+ for="outingDate">
+
+ Choose your December date
+
+ </label>
+
+ <input
+ type="date"
+ id="outingDate"
+ min="2026-12-01"
+ max="2026-12-31"
+ required>
+
+ <button
+ class="main-button date-button"
+ onclick="confirmDate()">
+
+ This is my date →
+ </button>
+
+
+ <!-- DATE MESSAGE -->
+
+ <div
+ class="date-message hidden"
+ id="dateMessage">
+
+ <p class="eyebrow">
+ LOOK AT US MAKING PLANS
+ </p>
+
+ <h3>We've got a date to discuss!</h3>
+
+ <p>
+ Here's a little message to send me
+ so I know which experience and date
+ you've picked.
+ </p>
+
+ <textarea
+ class="copy-message"
+ id="dateText"
+ readonly></textarea>
+
+ <button
+ class="main-button copy-button"
+ onclick="copyDateMessage()">
+
+ Copy my date →
+ </button>
+
+ <p id="copyStatus"></p>
+
+ <p>
+ Just paste it into our chat.
+ I'll confirm whether the date works!
+ </p>
+
+ <button
+ class="sent-button"
+ onclick="showClosing()">
+
+ Done, back to the good stuff →
+ </button>
+
+ </div>
+
+ </div>
+
+ </section>
+
+
+ <!-- FINAL CLOSING -->
+
+ <section
+ class="closing hidden"
+ id="closing">
+
+ <p class="eyebrow">AND THAT'S A WRAP</p>
+
+ <h2>Thank you for participating.</h2>
+
+ <div class="closing-message">
+
+ <p>
+ I hope we can decrypt every encrypted
+ message, because being awkward with you
+ is one thing I never want!
+ </p>
+
+ </div>
+
+ <p class="closing-signoff">
+ You're my girl, after all.
+ We just need to establish how. 
+ </p>
+
+ </section>
+
+ </main>
+
+
+ <!-- FOOTER -->
+
+ <footer class="site-footer">
+
+ <p>
+ ZINM · MADE WITH A LITTLE SUNSHINE
+ </p>
+
+ </footer>
+
+</body>
+</html>
